@@ -1,0 +1,34 @@
+/**
+ * @file file.h
+ * 
+ */
+
+#ifndef FILE_H
+#define FILE_H
+
+#include <stdio.h>
+
+typedef struct {
+    char *data;     /** Text contained in this line. */
+    size_t cap;     /** Memory capacity of this line. */
+    size_t len;     /** Length of the line's valid content. */
+} line;
+
+/**
+ * @brief Represents a file open in the editor.
+ */
+typedef struct {
+    char *path;         /** Path to the file on disk. */
+    line **lines;       /** Lines contained in this file. */
+    int line_count;     /** Number of lines in this file. */
+    size_t line_cap;    /** Memory capacity of this file. */
+} editor_file;
+
+
+editor_file *file_create(void);
+
+editor_file *file_open(char *path);
+
+void file_save(editor_file *edf);
+
+#endif /* FILE_H */

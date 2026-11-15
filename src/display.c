@@ -1,0 +1,76 @@
+/**
+ * @file display.c
+ * 
+ */
+
+#include <stdlib.h>
+#include <string.h>
+#include <termios.h>
+#include <unistd.h>
+#include <ncurses.h>
+#include "display.h"
+
+struct termios original_termios;
+WINDOW *win_main;
+
+/***********************************************************
+*                    Helper definitions                    *
+***********************************************************/
+
+static void restore_terminal(void) {
+    endwin();
+    tcsetattr(STDIN_FILENO, TCSANOW, &original_termios);
+    curs_set(1);
+}
+
+static void enable_raw_mode(void) {
+    tcgetattr(STDIN_FILENO, &original_termios);
+    atexit(restore_terminal);
+    struct termios raw = original_termios;
+    raw.c_iflag &= ~(BRKINT | ICRNL | INPCK | ISTRIP | IXON);
+    raw.c_oflag &= ~(OPOST);
+    raw.c_cflag |= (CS8);
+    raw.c_lflag &= ~(ECHO | ICANON | IEXTEN | ISIG);
+    raw.c_cc[VMIN] = 0;
+    raw.c_cc[VTIME] = 1;
+    tcsetattr(STDIN_FILENO, TCSAFLUSH, &raw);
+}
+
+/***********************************************************
+*                   Function definitions                   *
+***********************************************************/
+
+void init_display(void) {
+    enable_raw_mode();
+    initscr();
+    curs_set(0);
+    start_color();
+    init_pair(1, COLOR_BLACK, COLOR_WHITE);
+    win_main = newwin(24, 80, 1, 10);
+    wrefresh(win_main);
+}
+
+void draw_display(tab *tab) {
+    for(int i = 0; i < tab->edf->line_count; i++) {
+        mvwprintw(win_main, i + 1, 1, "%d. ", i + 1);   /* Number lines. */
+        mvwprintw(win_main, i+1, 5, "%s ", tab->edf->lines[i]->data);
+        wclrtoeol(win_main);
+    }
+
+    /* Clear last line. */
+    mvwprintw(win_main, tab->edf->line_count + 1, 1, "");
+    wclrtoeol(win_main);
+
+    /* Display cursor. */
+    chtype ch = mvwinch(win_main, tab->curs->row, tab->curs->col + 4);
+    wattron(win_main, A_REVERSE);
+    mvwaddch(win_main, tab->curs->row, tab->curs->col + 4, ch);
+    wattroff(win_main, A_REVERSE);
+
+    box(win_main, 0, 0);
+    wrefresh(win_main);
+
+    /* mvprintw(24, 24, "%s", tab->edf->path); */
+
+    refresh();
+}
