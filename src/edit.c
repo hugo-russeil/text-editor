@@ -11,18 +11,6 @@
 *                    Helper definitions                    *
 ***********************************************************/
 
-static void new_line(editor_file *edf) {
-    if ((size_t)edf->line_count >= edf->line_cap) {
-        if(!edf->line_cap) edf->line_cap = 8;
-        else edf->line_cap *= 2;
-        edf->lines = realloc(edf->lines, edf->line_cap * sizeof(line *));
-    }
-    edf->lines[edf->line_count] = malloc(sizeof(line));
-    edf->line_count++;
-    
-    return;
-}
-
 static void cat(line *dst, line *src) {
     while(dst->cap < (dst->len + src->len)) {
         if(!dst->cap) dst->cap = 8;
@@ -58,7 +46,6 @@ void insert_newline(editor_file *edf, cursor *curs) {
     edf->lines[r]->data = malloc(1);
     edf->lines[r]->data[0] = '\0';
     edf->lines[r]->len = 0;
-    edf->lines[r]->cap = 0;
     edf->lines[r]->cap = 8;
     edf->line_count++;
 
