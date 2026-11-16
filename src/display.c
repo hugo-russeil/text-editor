@@ -52,9 +52,16 @@ void init_display(void) {
 
 void draw_display(tab *tab) {
     for(int i = 0; i < tab->edf->line_count; i++) {
-        mvwprintw(win_main, i + 1, 1, "%d. ", i + 1);   /* Number lines. */
+        char *lnnb = malloc(sizeof(char *) * 10);
+        sprintf(lnnb, "%d ", i + 1);
+        int len = strlen(lnnb);
+        mvwprintw(win_main, i + 1, 1, "     ");
+        mvwprintw(win_main, i + 1, 5 - len, lnnb);   /* Number lines. */
+
         mvwprintw(win_main, i+1, 5, "%s ", tab->edf->lines[i]->data);
         wclrtoeol(win_main);
+
+        free(lnnb);
     }
 
     /* Clear last line. */
