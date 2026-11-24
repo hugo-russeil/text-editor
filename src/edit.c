@@ -36,6 +36,12 @@ void insert_newline(editor_file *edf, cursor *curs) {
     int r = curs->row;
     int c = curs->col;
 
+    if ((size_t)edf->line_count >= edf->line_cap) {
+        if(!edf->line_cap) edf->line_cap = 8;
+        else edf->line_cap *= 2;
+        edf->lines = realloc(edf->lines, edf->line_cap * sizeof(line *));
+    }
+
     memmove(
         edf->lines + r + 1, 
         edf->lines + r, 
@@ -46,7 +52,7 @@ void insert_newline(editor_file *edf, cursor *curs) {
     edf->lines[r]->data = malloc(1);
     edf->lines[r]->data[0] = '\0';
     edf->lines[r]->len = 0;
-    edf->lines[r]->cap = 8;
+    edf->lines[r]->cap = 1;
     edf->line_count++;
 
     /* If cursor not at eol, shift everything after it to new line. */
@@ -59,11 +65,6 @@ void insert_newline(editor_file *edf, cursor *curs) {
             edf->lines[r]->data,
             edf->lines[r - 1]->data + c - 1,
             tail_len
-        );
-        memset(
-            edf->lines[r - 1]->data + c - 1,
-            0, 
-            edf->lines[r - 1]->len - c + 1
         );
         edf->lines[r]->data[tail_len] = '\0';
         edf->lines[r]->len = tail_len;

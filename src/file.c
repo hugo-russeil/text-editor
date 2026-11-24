@@ -24,13 +24,14 @@ editor_file *file_create(void) {
     
     ed_file->path = NULL;
     ed_file->line_count = 0;
-    ed_file->line_cap = 8;
+    ed_file->line_cap = 1;
 
     ed_file->lines = malloc(ed_file->line_cap * sizeof(line *));
     ed_file->lines[ed_file->line_count] = malloc(sizeof(line));
-    ed_file->lines[ed_file->line_count]->data = strdup("");
+    ed_file->lines[ed_file->line_count]->data = malloc(1);
+    ed_file->lines[ed_file->line_count]->data[0] = '\0';
     ed_file->lines[ed_file->line_count]->len = 0;
-    ed_file->lines[ed_file->line_count]->cap = 8;
+    ed_file->lines[ed_file->line_count]->cap = 1;
     ed_file->line_count++;
 
     return ed_file;
