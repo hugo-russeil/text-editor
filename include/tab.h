@@ -20,7 +20,7 @@ typedef struct {
 extern tab **tabs;
 extern int tab_count;
 
-tab *tab_create(void);
-void tab_close(tab *tab);
+void tab_create(void);
+void tab_close(tab *t);
 
 #endif /* TAB_H */
