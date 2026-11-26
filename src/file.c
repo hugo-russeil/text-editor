@@ -55,11 +55,16 @@ editor_file *file_open(char *path) {
     char *inp_line = NULL;
     size_t linecap = 0;
 
+    bool tnl = 0;   /* Tracks trailing newline. */
+
     while (getline(&inp_line, &linecap, fp) != -1) {
         new_line(ed_file);
 
         size_t len = strlen(inp_line);
-        if (len > 0 && inp_line[len - 1] == '\n') inp_line[--len] = '\0';
+        if (len > 0 && inp_line[len - 1] == '\n') {
+            inp_line[--len] = '\0';
+            tnl = 1;
+        } else { tnl = 0; }
 
         line *new = malloc(sizeof(line));
         new->data = malloc(len + 1);
@@ -68,6 +73,15 @@ editor_file *file_open(char *path) {
         new->cap = len + 1;
 
         ed_file->lines[ed_file->line_count - 1] = new;
+    }
+
+    if (tnl) {  /* Adds trailing newline. */
+        new_line(ed_file);
+        ed_file->lines[ed_file->line_count - 1] = malloc(sizeof(line));
+        ed_file->lines[ed_file->line_count - 1]->data = malloc(1);
+        ed_file->lines[ed_file->line_count - 1]->data[0] = '\0';
+        ed_file->lines[ed_file->line_count - 1]->len = 0;
+        ed_file->lines[ed_file->line_count - 1]->cap = 1;
     }
 
     fclose(fp);
