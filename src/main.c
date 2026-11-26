@@ -11,7 +11,7 @@
 #include "input.h"
 #include "tab.h"
 
-void main(int argc, char **argv) {
+int main(int argc, char **argv) {
     init_display();
     tab_create();
     
@@ -30,5 +30,5 @@ void main(int argc, char **argv) {
         handle_input(tabs[0]);
     }
 
-    return;
+    return 0;
 }
