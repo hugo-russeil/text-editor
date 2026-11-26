@@ -42,8 +42,9 @@ editor_file *file_open(char *path) {
 
     FILE *fp = fopen(path, "r");
     if (!fp) { 
-        free(ed_file); 
-        return NULL; 
+        ed_file = file_create();
+        ed_file->path = path;
+        return ed_file;
     }
 
     ed_file->path = path;
