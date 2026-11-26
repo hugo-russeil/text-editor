@@ -8,9 +8,9 @@
 #include "edit.h"
 #include "input.h"
 
-static void clamp_cursor(tab *tab) {
-    if( tab->curs->col >= tab->edf->lines[tab->curs->row - 1 ]->len) 
-        tab->curs->col = tab->edf->lines[tab->curs->row - 1 ]->len + 1;
+static void clamp_cursor(tab *t) {
+    if(t->curs->col >= t->edf->lines[t->curs->row - 1 ]->len)
+        t->curs->col = (unsigned int)t->edf->lines[t->curs->row - 1 ]->len + 1;
 }
 
 static char read_input(void) {
@@ -19,20 +19,20 @@ static char read_input(void) {
     return ch;
 }
 
-void handle_input(tab *tab) {
+void handle_input(tab *t) {
     char ch = read_input();
 
     switch(ch & 0xE0) {
         case 0x00:              /* This is a control character. */
             switch(ch) {
                 case 0x0D:      /* RETURN */
-                    insert_newline(tab->edf, tab->curs);
+                    insert_newline(t->edf, t->curs);
                 break;
                 case 0x11:      /* ctrl-q */
                     exit(0);
                 break;
                 case 0x13:      /* ctrl-s */
-                    file_save(tab->edf);
+                    file_save(t->edf);
                 break;
                 case 0x1B:      /* ESC */
                     ch = read_input();
@@ -40,29 +40,29 @@ void handle_input(tab *tab) {
                         ch = read_input();
                         switch(ch) {
                             case 0x41:  /* Up arrow */
-                                if(tab->curs->row > 1) {
-                                    tab->curs->row--;
-                                    clamp_cursor(tab);
+                                if(t->curs->row > 1) {
+                                    t->curs->row--;
+                                    clamp_cursor(t);
                                 }
 
                             break;
 
                             case 0x42:  /* Down arrow */
-                                if(tab->curs->row < tab->edf->line_count) {
-                                    tab->curs->row++;
-                                    clamp_cursor(tab);
+                                if(t->curs->row < t->edf->line_count) {
+                                    t->curs->row++;
+                                    clamp_cursor(t);
                                 }
                             break;
 
                             case 0x43:  /* Right arrow */
                                 if(
-                                    tab->curs->col <= 
-                                    tab->edf->lines[tab->curs->row - 1 ]->len
-                                ) tab->curs->col++;
+                                    t->curs->col <= 
+                                    t->edf->lines[t->curs->row - 1 ]->len
+                                ) t->curs->col++;
                             break;
 
                             case 0x44:  /* Left arrow */
-                                if(tab->curs->col > 1) tab->curs->col--;
+                                if(t->curs->col > 1) t->curs->col--;
                             break;
 
                             default:
@@ -72,16 +72,20 @@ void handle_input(tab *tab) {
                         }
                     }
                 break;
+
+                default:
+                    /* Do nothing */
+                break;
             }
         break;
         
         default:                /* This is a printable character. */
             if(ch == 0x7F) {    /* Backspace */
-                delete_char(tab->edf, tab->curs);
-                if(tab->curs->col > 1) tab->curs->col--;
+                delete_char(t->edf, t->curs);
+                if(t->curs->col > 1) t->curs->col--;
             } else {
-                insert_char(tab->edf, tab->curs, ch);
-                tab->curs->col++;
+                insert_char(t->edf, t->curs, ch);
+                t->curs->col++;
             }
         break;
     }

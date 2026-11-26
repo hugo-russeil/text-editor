@@ -8,6 +8,6 @@
 
 #include "tab.h"
 
-void handle_input(tab *tab);
+void handle_input(tab *t);
 
 #endif /* INPUT_H */
