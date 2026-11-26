@@ -8,10 +8,14 @@
 #include <termios.h>
 #include <unistd.h>
 #include <ncurses.h>
+#include <sys/ioctl.h>
 #include "display.h"
 
 struct termios original_termios;
+struct winsize ws;
 WINDOW *win_main;
+
+int rows, cols;
 
 /***********************************************************
 *                    Helper definitions                    *
@@ -41,12 +45,17 @@ static void enable_raw_mode(void) {
 ***********************************************************/
 
 void init_display(void) {
+    ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws);
+    rows = ws.ws_row;
+    cols = ws.ws_col;
+
     enable_raw_mode();
     initscr();
     curs_set(0);
     start_color();
     init_pair(1, COLOR_BLACK, COLOR_WHITE);
-    win_main = newwin(24, 80, 1, 10);
+
+    win_main = newwin(rows - 1, cols - 10, 1, 10);
     wrefresh(win_main);
 }
 
