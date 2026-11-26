@@ -100,7 +100,7 @@ void file_save(editor_file *edf) {
         return; 
     }
 
-    for(int i = 0; i < edf->line_count - 1; i++) {
+    for(size_t i = 0; i < edf->line_count - 1; i++) {
         fprintf(fp, "%s\n", edf->lines[i]->data);
     } fprintf(fp, "%s", edf->lines[edf->line_count - 1]->data);
     fclose(fp);

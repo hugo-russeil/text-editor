@@ -20,7 +20,7 @@ typedef struct {
 typedef struct {
     char *path;         /** Path to the file on disk. */
     line **lines;       /** Lines contained in this file. */
-    int line_count;     /** Number of lines in this file. */
+    size_t line_count;  /** Number of lines in this file. */
     size_t line_cap;    /** Memory capacity of this file. */
 } editor_file;
 
