@@ -7,8 +7,8 @@
 #define CURSOR_H
 
 typedef struct {
-    int row;
-    int col;
+    unsigned int row;
+    unsigned int col;
 } cursor;
 
 #endif /* CURSOR_H */
