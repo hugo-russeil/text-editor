@@ -85,9 +85,9 @@ void file_save(editor_file *edf) {
         return; 
     }
 
-    for(int i = 0; i < edf->line_count; i++) {
-        fprintf(fp, "%s\n", edf->lines[i]->data);   /* TODO : this adds a trailing newline */
-    }
+    for(int i = 0; i < edf->line_count - 1; i++) {
+        fprintf(fp, "%s\n", edf->lines[i]->data);
+    } fprintf(fp, "%s", edf->lines[edf->line_count - 1]->data);
     fclose(fp);
     return;
 } /* TODO: add feedback for the user. */
