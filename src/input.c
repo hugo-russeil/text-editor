@@ -5,6 +5,7 @@
 
 #include <stdlib.h>
 #include <unistd.h>
+#include "display.h"
 #include "edit.h"
 #include "input.h"
 
@@ -36,9 +37,19 @@ void handle_input(tab *t) {
                 break;
                 case 0x1B:      /* ESC */
                     ch = read_input();
-                    if (ch == '[') {    /* Check for an escape sequence. */
+                    if (ch == 0x5B) {   /* Check for an escape sequence. */
                         ch = read_input();
                         switch(ch) {
+                            case 0x35:  /* pgup */
+                                if(read_input() == 0x7E)
+                                    if(vp > 0) vp--;
+                            break;
+
+                            case 0x36:  /* pgdown */
+                                if(read_input() == 0x7E)
+                                    vp++;
+                            break;
+
                             case 0x41:  /* Up arrow */
                                 if(t->curs->row > 1) {
                                     t->curs->row--;

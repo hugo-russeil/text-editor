@@ -7,6 +7,8 @@
 
 #include "tab.h"
 
+extern unsigned int vp; /** Viewport offset.  */
+
 void init_display(void);
 void draw_display(tab *tab);
 

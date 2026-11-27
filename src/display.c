@@ -16,6 +16,7 @@ struct winsize ws;
 WINDOW *win_main;
 
 int rows, cols;
+unsigned int vp = 0;
 
 /***********************************************************
 *                    Helper definitions                    *
@@ -60,14 +61,16 @@ void init_display(void) {
 }
 
 void draw_display(tab *tab) {
-    for(int i = 0; i < tab->edf->line_count; i++) {
+    for(int i = vp; i < tab->edf->line_count; i++) {
+        unsigned int offset = (i + 1) - (vp);
+
         char *lnnb = malloc(sizeof(char *) * 10);
         sprintf(lnnb, "%d ", i + 1);
         int len = strlen(lnnb);
-        mvwprintw(win_main, i + 1, 1, "     ");
-        mvwprintw(win_main, i + 1, 5 - len, lnnb);   /* Number lines. */
+        mvwprintw(win_main, offset, 1, "     ");
+        mvwprintw(win_main, offset, 5 - len, lnnb);   /* Number lines. */
 
-        mvwprintw(win_main, i+1, 5, "%s ", tab->edf->lines[i]->data);
+        mvwprintw(win_main, offset, 5, "%s ", tab->edf->lines[i]->data);
         wclrtoeol(win_main);
 
         free(lnnb);
@@ -78,9 +81,9 @@ void draw_display(tab *tab) {
     wclrtoeol(win_main);
 
     /* Display cursor. */
-    chtype ch = mvwinch(win_main, tab->curs->row, tab->curs->col + 4);
+    chtype ch = mvwinch(win_main, tab->curs->row - (vp), tab->curs->col + 4);
     wattron(win_main, A_REVERSE);
-    mvwaddch(win_main, tab->curs->row, tab->curs->col + 4, ch);
+    mvwaddch(win_main, tab->curs->row  - (vp), tab->curs->col + 4, ch);
     wattroff(win_main, A_REVERSE);
 
     box(win_main, 0, 0);
