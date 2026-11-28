@@ -56,7 +56,7 @@ void init_display(void) {
     start_color();
     init_pair(1, COLOR_BLACK, COLOR_WHITE);
 
-    win_main = newwin(rows - 1, cols - 10, 1, 10);
+    win_main = newwin(rows - 1, cols - 20, 1, 20);
     wrefresh(win_main);
 }
 
@@ -77,7 +77,7 @@ void draw_display(tab *tab) {
     }
 
     /* Clear last line. */
-    mvwprintw(win_main, tab->edf->line_count + 1, 1, "");
+    mvwprintw(win_main, tab->edf->line_count + 1 - vp, 1, "");
     wclrtoeol(win_main);
 
     /* Display cursor. */
@@ -86,10 +86,15 @@ void draw_display(tab *tab) {
     mvwaddch(win_main, tab->curs->row  - (vp), tab->curs->col + 4, ch);
     wattroff(win_main, A_REVERSE);
 
-    box(win_main, 0, 0);
-    wrefresh(win_main);
+    wattron(win_main, A_REVERSE);
+    wmove(win_main, rows - 2, 0);
+    whline(win_main, ' ', cols);
+    mvwprintw(win_main, rows - 2, 0, "%s", tab->edf->path);
+    mvwprintw(win_main, rows - 2, cols - 35, "ln %d", tab->curs->row);
+    mvwprintw(win_main, rows - 2, cols - 27, "cl %d", tab->curs->col);
+    wattroff(win_main, A_REVERSE);
 
-    /* mvprintw(24, 24, "%s", tab->edf->path); */
+    wrefresh(win_main);
 
     refresh();
 }
