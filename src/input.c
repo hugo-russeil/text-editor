@@ -26,6 +26,19 @@ void handle_input(tab *t) {
     switch(ch & 0xE0) {
         case 0x00:              /* This is a control character. */
             switch(ch) {
+                case 0x09:      /* TAB */
+                    if(t->curs->col - 1 == 0 || (t->curs->col - 1) % 4 == 0) {
+                        for(int i = 0; i < 4; i++) {
+                            insert_char(t->edf, t->curs, ' ');
+                            t->curs->col++;
+                        }
+                    } else {
+                        while((t->curs->col - 1) % 4 != 0) {
+                            insert_char(t->edf, t->curs, ' ');
+                            t->curs->col++;
+                        }
+                    }
+                break;
                 case 0x0D:      /* RETURN */
                     insert_newline(t->edf, t->curs);
                 break;
