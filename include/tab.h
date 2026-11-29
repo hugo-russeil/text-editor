@@ -25,6 +25,6 @@ extern int tab_current;
 
 void tab_create(void);
 void tab_next(void);
-void tab_close(tab *t);
+void tab_close(void);
 
 #endif /* TAB_H */

@@ -44,6 +44,12 @@ void handle_input(tab *t) {
                 case 0x13:      /* ctrl-s */
                     file_save(t->edf);
                 break;
+                case 0x17:      /* ctrl-w */
+                    tab_close();
+                    wclear(win_main);
+                    wclear(win_tree);
+                    draw_tree(".", 0);
+                break;
                 case 0x1B:      /* ESC */
                     ch = read_input();
                     if (ch == 0x5B) {   /* Check for an escape sequence. */

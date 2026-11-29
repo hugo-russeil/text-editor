@@ -5,6 +5,7 @@
  */
 
 #include <stdlib.h>
+#include <string.h>
 #include "tab.h"
 
 tab **tabs;
@@ -31,6 +32,19 @@ void tab_next(void) {
     } else tab_current = 0;
 }
 
-void tab_close(tab *t) {
+void tab_close(void) {
+    if(tab_count > 1) {
+        int t = tab_current;
+        /* TODO: correctly free file. */
+        free(tabs[t]->curs);
+        free(tabs[t]);
+        memmove(
+            &tabs[t],
+            &tabs[t + 1],
+            (tab_count - t - 1) * sizeof(tab *)
+        );
+        tab_count--;
+        tab_next();
+    } else exit(0);
     return;
 }
