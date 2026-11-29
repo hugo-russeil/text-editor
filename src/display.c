@@ -8,13 +8,14 @@
 #include <string.h>
 #include <termios.h>
 #include <unistd.h>
-#include <ncurses.h>
 #include <sys/ioctl.h>
+#include <libgen.h>
 #include "display.h"
+#include "tree.h"
 
 struct termios original_termios;
 struct winsize ws;
-WINDOW *win_main;
+WINDOW *win_main, *win_tree;
 
 int rows, cols;
 unsigned int vp = 0;
@@ -58,7 +59,9 @@ void init_display(void) {
     init_pair(1, COLOR_BLACK, COLOR_WHITE);
 
     win_main = newwin(rows - 1, cols - 20, 1, 20);
+    win_tree = newwin(rows - 1, 20, 1, 0);
     wrefresh(win_main);
+    wrefresh(win_tree);
 }
 
 void draw_display(tab *tab) {

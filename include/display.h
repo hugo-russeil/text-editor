@@ -6,8 +6,10 @@
 #ifndef DISPLAY_H
 #define DISPLAY_H
 
+#include <ncurses.h>
 #include "tab.h"
 
+extern WINDOW *win_main, *win_tree;
 extern unsigned int vp; /** Viewport offset.  */
 
 void init_display(void);
