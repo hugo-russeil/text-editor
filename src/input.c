@@ -46,9 +46,10 @@ static void open_from_user_input(void) {
             input[i] = '\0';
         }
     }
+    tab_current = tab_count -1;
     tab_create();
     tabs[tab_count - 1]->edf = file_open(input);
-    tab_current = tab_count - 1;
+    tab_next();
     return;
 }
 
@@ -135,9 +136,6 @@ void handle_input(tab *t) {
 
                             case 0x5A:  /* shift-TAB */
                                 tab_next();
-                                wclear(win_main);
-                                wclear(win_tree);
-                                draw_tree(".", 0);
                             break;
 
                             default:

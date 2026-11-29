@@ -6,7 +6,9 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include "display.h"
 #include "tab.h"
+#include "tree.h"
 
 tab **tabs;
 int tab_count = 0;
@@ -30,6 +32,12 @@ void tab_next(void) {
     if (tab_current < tab_count - 1) {
         tab_current ++;
     } else tab_current = 0;
+
+    wclear(win_main);
+    wclear(win_tree);
+    draw_tree(".", 0);
+
+    return;
 }
 
 void tab_close(void) {
