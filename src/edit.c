@@ -6,6 +6,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 #include "edit.h"
 
 /***********************************************************
@@ -75,6 +76,7 @@ void insert_newline(editor_file *edf, cursor *curs) {
         edf->lines[r - 1]->len = c - 1;
     }
 
+    edf->edited = true;
     curs->row++;
     curs->col = 1;
 
@@ -95,6 +97,7 @@ void delete_line(editor_file *edf, cursor *curs) {
         (edf->line_count - r - 1) * sizeof(*edf->lines)
     );
     edf->line_count--;
+    edf->edited = true;
 
     return;
 }
@@ -122,6 +125,8 @@ void insert_char(editor_file *edf, cursor *curs, char ch) {
         ln->data[c] = '\0';
         ln->len++;
     }
+
+    edf->edited = true;
     return;
 }
 
@@ -140,5 +145,6 @@ void delete_char(editor_file *edf, cursor *curs) {
         ln->len--;
     }
 
+    edf->edited = true;
     return;
 }

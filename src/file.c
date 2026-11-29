@@ -24,6 +24,7 @@ editor_file *file_create(void) {
     editor_file *ed_file = malloc(sizeof *ed_file);
     
     ed_file->path = NULL;
+    ed_file->edited = false;
     ed_file->line_count = 0;
     ed_file->line_cap = 1;
 
@@ -49,6 +50,7 @@ editor_file *file_open(char *path) {
     }
 
     ed_file->path = path;
+    ed_file->edited = false;
     ed_file->lines = NULL;
     ed_file->line_count = 0;
     ed_file->line_cap = 0;
@@ -105,5 +107,7 @@ void file_save(editor_file *edf) {
         fprintf(fp, "%s\n", edf->lines[i]->data);
     } fprintf(fp, "%s", edf->lines[edf->line_count - 1]->data);
     fclose(fp);
+
+    edf->edited = false;
     return;
-} /* TODO: add feedback for the user. */
+}

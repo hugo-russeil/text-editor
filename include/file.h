@@ -8,6 +8,7 @@
 #define FILE_H
 
 #include <stdio.h>
+#include <stdbool.h>
 
 typedef struct {
     char *data;     /** Text contained in this line. */
@@ -23,6 +24,7 @@ typedef struct {
     line **lines;       /** Lines contained in this file. */
     size_t line_count;  /** Number of lines in this file. */
     size_t line_cap;    /** Memory capacity of this file. */
+    bool edited;        /** Tracks wether file was edited since last save. */
 } editor_file;
 
 

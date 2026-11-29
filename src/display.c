@@ -91,6 +91,8 @@ void draw_display(tab *tab) {
     wmove(win_main, rows - 2, 0);
     whline(win_main, ' ', cols);
     mvwprintw(win_main, rows - 2, 0, "%s", tab->edf->path);
+    if(tab->edf->edited)
+        mvwprintw(win_main, rows - 2, strlen(tab->edf->path) + 1, "*");
     mvwprintw(win_main, rows - 2, cols - 35, "ln %d", tab->curs->row);
     mvwprintw(win_main, rows - 2, cols - 27, "cl %d", tab->curs->col);
     wattroff(win_main, A_REVERSE);
