@@ -48,6 +48,7 @@ static void open_from_user_input(void) {
     }
     tab_create();
     tabs[tab_count - 1]->edf = file_open(input);
+    tab_current = tab_count - 1;
     return;
 }
 
@@ -76,6 +77,9 @@ void handle_input(tab *t) {
                 case 0x13:      /* ctrl-s */
                     file_save(t->edf);
                 break;
+                case 0x14:      /* ctrl-t */
+                    open_from_user_input();
+                break;
                 case 0x17:      /* ctrl-w */
                     tab_close();
                     wclear(win_main);
@@ -103,12 +107,18 @@ void handle_input(tab *t) {
                                     t->curs->row--;
                                     clamp_cursor(t);
                                 }
+                                while(t->curs->row <= t->vp) {
+                                    t->vp--;
+                                }
                             break;
 
                             case 0x42:  /* Down arrow */
                                 if(t->curs->row < t->edf->line_count) {
                                     t->curs->row++;
                                     clamp_cursor(t);
+                                }
+                                while(t->curs->row >= (t->vp + rows) - 2) {
+                                    t->vp++;
                                 }
                             break;
 
