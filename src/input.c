@@ -79,7 +79,7 @@ void handle_input(tab *t) {
                     file_save(t->edf);
                 break;
                 case 0x14:      /* ctrl-t */
-                    open_from_user_input();
+                    tab_next();
                 break;
                 case 0x17:      /* ctrl-w */
                     tab_close();
@@ -134,7 +134,7 @@ void handle_input(tab *t) {
                                 if(t->curs->col > 1) t->curs->col--;
                             break;
 
-                            case 0x5A:  /* shift-TAB */
+                            case 0x5A:  /* shift-TAB (doesn't work in tty) */
                                 tab_next();
                             break;
 
