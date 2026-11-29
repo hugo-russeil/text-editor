@@ -1,4 +1,5 @@
 /**
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * @file input.c
  * @brief Implements keyboard input handling.
  */
@@ -96,12 +97,12 @@ void handle_input(tab *t) {
                 break;
             }
         break;
-        
-        default:                /* This is a printable character. */
+
+        default:                
             if(ch == 0x7F) {    /* Backspace */
                 delete_char(t->edf, t->curs);
                 if(t->curs->col > 1) t->curs->col--;
-            } else {
+            } else {            /* This is a printable character. */
                 insert_char(t->edf, t->curs, ch);
                 t->curs->col++;
             }

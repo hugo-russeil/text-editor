@@ -1,4 +1,5 @@
 /**
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  * @file main.c
  * @brief main entrypoint for the program.
  */
@@ -14,7 +15,7 @@
 int main(int argc, char **argv) {
     init_display();
     tab_create();
-    
+
     if(argc > 1) {
         tabs[0]->edf = file_open(argv[1]);
         refresh();
@@ -24,7 +25,7 @@ int main(int argc, char **argv) {
 
     draw_display(tabs[0]);
     doupdate();
-    
+
     for(;;) {
         draw_display(tabs[0]);
         handle_input(tabs[0]);
