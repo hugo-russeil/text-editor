@@ -9,6 +9,7 @@
 #include "display.h"
 #include "edit.h"
 #include "input.h"
+#include "tree.h"
 
 static void clamp_cursor(tab *t) {
     if(t->curs->col >= t->edf->lines[t->curs->row - 1 ]->len)
@@ -50,12 +51,13 @@ void handle_input(tab *t) {
                         switch(ch) {
                             case 0x35:  /* pgup */
                                 if(read_input() == 0x7E)
-                                    if(vp > 0) vp--;
+                                    if(tabs[tab_current]->vp > 0)
+                                        tabs[tab_current]->vp--;
                             break;
 
                             case 0x36:  /* pgdown */
                                 if(read_input() == 0x7E)
-                                    vp++;
+                                    tabs[tab_current]->vp++;
                             break;
 
                             case 0x41:  /* Up arrow */
@@ -82,6 +84,13 @@ void handle_input(tab *t) {
 
                             case 0x44:  /* Left arrow */
                                 if(t->curs->col > 1) t->curs->col--;
+                            break;
+
+                            case 0x5A:  /* shift-TAB */
+                                tab_next();
+                                wclear(win_main);
+                                wclear(win_tree);
+                                draw_tree(".", 0);
                             break;
 
                             default:

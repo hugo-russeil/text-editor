@@ -18,7 +18,6 @@ struct winsize ws;
 WINDOW *win_main, *win_tree;
 
 int rows, cols;
-unsigned int vp = 0;
 
 /***********************************************************
 *                    Helper definitions                    *
@@ -65,6 +64,16 @@ void init_display(void) {
 }
 
 void draw_display(tab *tab) {
+    unsigned int vp = tab->vp;
+    int tab_offset = 0;
+    for(int i = 0; i < tab_count; i++) {
+        if(i == tab_current) wattron(win_main, A_REVERSE);
+        const char *file_name = basename(tabs[i]->edf->path);
+        mvwprintw(win_main, 0, tab_offset, "|  %s  |", file_name);
+        wattroff(win_main, A_REVERSE);
+        tab_offset += strlen(file_name) + 5;
+    }
+
     for(int i = vp; i < tab->edf->line_count; i++) {
         unsigned int offset = (i + 1) - (vp);
 

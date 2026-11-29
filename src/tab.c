@@ -9,6 +9,7 @@
 
 tab **tabs;
 int tab_count = 0;
+int tab_current;
 
 void tab_create(void) {
     if(!tabs) {
@@ -19,8 +20,15 @@ void tab_create(void) {
     tabs[tab_count]->curs = malloc(sizeof(cursor *));
     tabs[tab_count]->curs->col = 1;
     tabs[tab_count]->curs->row = 1;
+    tabs[tab_count]->vp = 0;
     tab_count++;
     return;
+}
+
+void tab_next(void) {
+    if (tab_current < tab_count - 1) {
+        tab_current ++;
+    } else tab_current = 0;
 }
 
 void tab_close(tab *t) {

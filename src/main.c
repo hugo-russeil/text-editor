@@ -5,30 +5,38 @@
  */
 
 #include <stdio.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
 #include <ncurses.h>
 
 #include "display.h"
 #include "file.h"
 #include "input.h"
 #include "tab.h"
+#include "tree.h"
 
 int main(int argc, char **argv) {
     init_display();
     tab_create();
 
     if(argc > 1) {
-        tabs[0]->edf = file_open(argv[1]);
+        struct stat s;
+        stat(argv[1], &s);
+        if(S_ISREG(s.st_mode)) tabs[0]->edf = file_open(argv[1]);
         refresh();
     } else {
         tabs[0]->edf = file_create();
     }
+    tab_current = 0;
 
-    draw_display(tabs[0]);
+    draw_display(tabs[tab_current]);
+    draw_tree(".", 0);
     doupdate();
 
     for(;;) {
-        draw_display(tabs[0]);
-        handle_input(tabs[0]);
+        draw_display(tabs[tab_current]);
+        handle_input(tabs[tab_current]);
     }
 
     return 0;
