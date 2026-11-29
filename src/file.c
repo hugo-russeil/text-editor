@@ -43,13 +43,13 @@ editor_file *file_open(char *path) {
     editor_file *ed_file = malloc(sizeof *ed_file);
 
     FILE *fp = fopen(path, "r");
-    if (!fp) { 
+    if (!fp) {
         ed_file = file_create();
-        ed_file->path = path;
+        ed_file->path = strdup(path);
         return ed_file;
     }
 
-    ed_file->path = path;
+    ed_file->path = strdup(path);
     ed_file->edited = false;
     ed_file->lines = NULL;
     ed_file->line_count = 0;

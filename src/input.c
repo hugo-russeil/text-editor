@@ -22,6 +22,35 @@ static char read_input(void) {
     return ch;
 }
 
+/* TODO: this is very fragile; refactor. */
+static void open_from_user_input(void) {
+    char input[32];
+    input[0] = '\0';
+    int i = 0;
+    for(;;) {
+        wattron(win_main, A_REVERSE);
+        wmove(win_main, rows - 2, 0);
+        whline(win_main, ' ', cols);
+        mvwprintw(win_main, rows - 2, 0, "File to open: ");
+        mvwprintw(win_main, rows - 2, 14, "%s", input);
+        wattroff(win_main, A_REVERSE);
+        wrefresh(win_main);
+
+        char ch = read_input();
+        if(ch == 0x7F) {
+            input[i--] = '\0';
+            input[i] = '\0';
+        } else if(ch == 0x0D) break;
+        else {
+            input[i++] = ch;
+            input[i] = '\0';
+        }
+    }
+    tab_create();
+    tabs[tab_count - 1]->edf = file_open(input);
+    return;
+}
+
 void handle_input(tab *t) {
     char ch = read_input();
 
@@ -37,6 +66,9 @@ void handle_input(tab *t) {
                 break;
                 case 0x0D:      /* RETURN */
                     insert_newline(t->edf, t->curs);
+                break;
+                case 0x0F:      /* ctrl-o */
+                    open_from_user_input();
                 break;
                 case 0x11:      /* ctrl-q */
                     exit(0);
@@ -71,7 +103,6 @@ void handle_input(tab *t) {
                                     t->curs->row--;
                                     clamp_cursor(t);
                                 }
-
                             break;
 
                             case 0x42:  /* Down arrow */
