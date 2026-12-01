@@ -21,7 +21,7 @@ INCLUDES = \
 SRC = $(wildcard $(SRC_DIR)/*.c)
 
 # ---- Build output ----
-BUILD = editor
+BUILD = editor.elf
 
 # ---- Strict flags ----
 WARNINGS_COMMON = \
