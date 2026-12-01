@@ -107,7 +107,7 @@ void insert_char(editor_file *edf, cursor *curs, char ch) {
     int c = curs ->col;
     line *ln = edf->lines[r - 1];
 
-    if(ln->len >= ln->cap) {
+    if(ln->len + 1 >= ln->cap) {
         if(!ln->cap) ln->cap = 8;
         else ln->cap *= 2;
         char *new = malloc(sizeof(char) * ln->cap);

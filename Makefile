@@ -42,7 +42,7 @@ WARNINGS_COMMON = \
   -Wno-unused-parameter
 
 # ---- Debug flags ----
-DEBUG_FLAGS = -g3 -O0 -fno-omit-frame-pointer
+DEBUG_FLAGS = -g3 -O0 -fno-omit-frame-pointer -fsanitize=address
 
 # ---- Compile flags ----
 CFLAGS = $(INCLUDES) -std=$(CSTD)

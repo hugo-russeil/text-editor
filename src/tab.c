@@ -15,12 +15,10 @@ int tab_count = 0;
 int tab_current;
 
 void tab_create(void) {
-    if(!tabs) {
-        tabs = malloc(sizeof(tab *));
-    }
+    tabs = realloc(tabs, (tab_count + 1) * sizeof(tab *));
 
     tabs[tab_count] = malloc(sizeof(tab));
-    tabs[tab_count]->curs = malloc(sizeof(cursor *));
+    tabs[tab_count]->curs = malloc(sizeof(cursor));
     tabs[tab_count]->curs->col = 1;
     tabs[tab_count]->curs->row = 1;
     tabs[tab_count]->vp = 0;
@@ -52,7 +50,7 @@ void tab_close(void) {
             (tab_count - t - 1) * sizeof(tab *)
         );
         tab_count--;
-        tab_next();
+        if (tab_current >= tab_count) tab_current = tab_count - 1;
     } else exit(0);
     return;
 }
