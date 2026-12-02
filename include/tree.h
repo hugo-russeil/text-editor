@@ -7,6 +7,6 @@
 #ifndef TREE_H
 #define TREE_H
 
-void draw_tree(char *path, int level);
+void draw_tree(const char *path, int level);
 
 #endif /* TREE_H */

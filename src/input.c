@@ -31,6 +31,14 @@ static char read_input(void) {
     return ch;
 }
 
+static void indent (tab *t) {
+    unsigned int target = ((t->curs->col - 1) / 4 + 1) * 4 + 1;
+    while(t->curs->col < target) {
+        insert_char(t->edf, t->curs, ' ');
+        t->curs->col++;
+    }
+}
+
 /* TODO: this is very fragile; refactor. */
 static void open_from_user_input(void) {
     char input[32];
@@ -69,11 +77,7 @@ void handle_input(tab *t) {
         case 0x00:              /* This is a control character. */
             switch(ch) {
                 case 0x09:      /* TAB */
-                    int target = ((t->curs->col - 1) / 4 + 1) * 4 + 1;
-                    while(t->curs->col < target) {
-                        insert_char(t->edf, t->curs, ' ');
-                        t->curs->col++;
-                    }
+                    indent(t);
                 break;
                 case 0x0D:      /* RETURN */
                     insert_newline(t->edf, t->curs);

@@ -35,8 +35,8 @@ static void cat(line *dst, line *src) {
 ***********************************************************/
 
 void insert_newline(editor_file *edf, cursor *curs) {
-    int r = curs->row;
-    int c = curs->col;
+    unsigned int r = curs->row;
+    unsigned int c = curs->col;
 
     if ((size_t)edf->line_count >= edf->line_cap) {
         if(!edf->line_cap) edf->line_cap = 8;
@@ -103,8 +103,8 @@ void delete_line(editor_file *edf, cursor *curs) {
 }
 
 void insert_char(editor_file *edf, cursor *curs, char ch) {
-    int r = curs->row;
-    int c = curs ->col;
+    unsigned int r = curs->row;
+    unsigned int c = curs->col;
     line *ln = edf->lines[r - 1];
 
     if(ln->len + 1 >= ln->cap) {

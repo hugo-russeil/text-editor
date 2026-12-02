@@ -12,7 +12,7 @@
 #include "display.h" 
 #include "tree.h"
 
-void draw_tree(char *path, int level) {
+void draw_tree(const char *path, int level) {
     DIR *d = opendir(path);
     if(d == NULL) return;
     struct dirent * dir;
@@ -36,8 +36,8 @@ void draw_tree(char *path, int level) {
             wattroff(win_tree, A_REVERSE);
         } else if(dir->d_type == 4) {
             wprintw(win_tree, "  ");
-            char d_path[255];
-            sprintf(d_path, "%s", dir->d_name);
+            char d_path[256];
+            snprintf(d_path, 256, "%s", dir->d_name);
             draw_tree(d_path, level + 1);
         }
     }

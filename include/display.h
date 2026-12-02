@@ -13,6 +13,6 @@ extern WINDOW *win_main, *win_tree;
 extern int rows, cols;
 
 void init_display(void);
-void draw_display(tab *tab);
+void draw_display(tab *t);
 
 #endif /* DISPLAY_H */

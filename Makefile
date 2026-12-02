@@ -24,7 +24,7 @@ SRC = $(wildcard $(SRC_DIR)/*.c)
 BUILD = editor.elf
 
 # ---- Strict flags ----
-WARNINGS_COMMON = \
+WARNING_FLAGS = \
   -pedantic-errors \
   -Wall -Wextra -Werror \
   -Wformat=2 -Wformat-security -Wformat-truncation -Wformat-overflow \
@@ -38,11 +38,29 @@ WARNINGS_COMMON = \
   -Wvla \
   -Wnull-dereference \
   -Wdouble-promotion \
-  -Wconversion -Wsign-conversion \
-  -Wno-unused-parameter
+  -Wno-unused-parameter \
+  -Wimplicit-fallthrough \
+  -Wlogical-op \
+  -Wduplicated-cond \
+  -Wduplicated-branches \
+  -Wshift-overflow=2 \
+  -Wshift-negative-value \
+  -Wstringop-truncation \
+  -Walloc-zero \
+  -Wfloat-equal \
+  -Wjump-misses-init \
+  -Wtrampolines
 
 # ---- Debug flags ----
-DEBUG_FLAGS = -g3 -O0 -fno-omit-frame-pointer -fsanitize=address
+DEBUG_FLAGS = \
+  -ggdb3 -O0 \
+  -fno-omit-frame-pointer \
+  -fvar-tracking-assignments \
+  -fno-eliminate-unused-debug-types \
+  -frecord-gcc-switches \
+  -fsanitize=address,undefined,signed-integer-overflow,bounds \
+  -fno-sanitize-recover=all \
+  -fsanitize-address-use-after-scope
 
 # ---- Compile flags ----
 CFLAGS = $(INCLUDES) -std=$(CSTD)
@@ -56,7 +74,7 @@ LDFLAGS = -lncurses
 
 all: $(BUILD)
 
-strict : CFLAGS += $(WARNINGS_COMMON)
+strict : CFLAGS += $(WARNING_FLAGS)
 strict : $(BUILD)
 
 debug: CFLAGS += $(DEBUG_FLAGS)

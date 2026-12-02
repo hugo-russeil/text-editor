@@ -63,50 +63,50 @@ void init_display(void) {
     wrefresh(win_tree);
 }
 
-void draw_display(tab *tab) {
-    unsigned int vp = tab->vp;
-    int tab_offset = 0;
+void draw_display(tab *t) {
+    unsigned int vp = t->vp;
+    int t_offset = 0;
     for(int i = 0; i < tab_count; i++) {
         if(i == tab_current) wattron(win_main, A_REVERSE);
         const char *file_name = basename(tabs[i]->edf->path);
-        mvwprintw(win_main, 0, tab_offset, "|  %s  |", file_name);
+        mvwprintw(win_main, 0, t_offset, "|  %s  |", file_name);
         wattroff(win_main, A_REVERSE);
-        tab_offset += strlen(file_name) + 5;
+        t_offset += strlen(file_name) + 5;
     }
 
-    for(int i = vp; i < tab->edf->line_count; i++) {
+    for(unsigned int i = vp; i < t->edf->line_count; i++) {
         unsigned int offset = (i + 1) - (vp);
 
         char *lnnb = malloc(sizeof(char *) * 10);
         sprintf(lnnb, "%d ", i + 1);
         int len = strlen(lnnb);
         mvwprintw(win_main, offset, 1, "     ");
-        mvwprintw(win_main, offset, 5 - len, lnnb);   /* Number lines. */
+        mvwprintw(win_main, offset, 5 - len, "%s", lnnb);   /* Number lines. */
 
-        mvwprintw(win_main, offset, 5, "%s ", tab->edf->lines[i]->data);
+        mvwprintw(win_main, offset, 5, "%s ", t->edf->lines[i]->data);
         wclrtoeol(win_main);
 
         free(lnnb);
     }
 
     /* Clear last line. */
-    mvwprintw(win_main, tab->edf->line_count + 1 - vp, 1, "");
+    wmove(win_main, t->edf->line_count + 1 - vp, 1);
     wclrtoeol(win_main);
 
     /* Display cursor. */
-    chtype ch = mvwinch(win_main, tab->curs->row - (vp), tab->curs->col + 4);
+    chtype ch = mvwinch(win_main, t->curs->row - (vp), t->curs->col + 4);
     wattron(win_main, A_REVERSE);
-    mvwaddch(win_main, tab->curs->row  - (vp), tab->curs->col + 4, ch);
+    mvwaddch(win_main, t->curs->row  - (vp), t->curs->col + 4, ch);
     wattroff(win_main, A_REVERSE);
 
     wattron(win_main, A_REVERSE);
     wmove(win_main, rows - 2, 0);
     whline(win_main, ' ', cols);
-    mvwprintw(win_main, rows - 2, 0, "%s", tab->edf->path);
-    if(tab->edf->edited)
-        mvwprintw(win_main, rows - 2, strlen(tab->edf->path) + 1, "*");
-    mvwprintw(win_main, rows - 2, cols - 35, "ln %d", tab->curs->row);
-    mvwprintw(win_main, rows - 2, cols - 27, "cl %d", tab->curs->col);
+    mvwprintw(win_main, rows - 2, 0, "%s", t->edf->path);
+    if(t->edf->edited)
+        mvwprintw(win_main, rows - 2, strlen(t->edf->path) + 1, "*");
+    mvwprintw(win_main, rows - 2, cols - 35, "ln %d", t->curs->row);
+    mvwprintw(win_main, rows - 2, cols - 27, "cl %d", t->curs->col);
     wattroff(win_main, A_REVERSE);
 
     wrefresh(win_main);
