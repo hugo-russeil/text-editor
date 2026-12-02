@@ -77,7 +77,7 @@ void draw_display(tab *t) {
     for(unsigned int i = vp; i < t->edf->line_count; i++) {
         unsigned int offset = (i + 1) - (vp);
 
-        char *lnnb = malloc(sizeof(char *) * 10);
+        char *lnnb = malloc(sizeof(char) * 10);
         sprintf(lnnb, "%d ", i + 1);
         int len = strlen(lnnb);
         mvwprintw(win_main, offset, 1, "     ");
