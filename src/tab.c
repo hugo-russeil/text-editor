@@ -41,7 +41,7 @@ void tab_next(void) {
 void tab_close(void) {
     if(tab_count > 1) {
         int t = tab_current;
-        /* TODO: correctly free file. */
+        file_destroy(tabs[t]->edf);
         free(tabs[t]->curs);
         free(tabs[t]);
         memmove(

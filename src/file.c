@@ -111,3 +111,15 @@ void file_save(editor_file *edf) {
     edf->edited = false;
     return;
 }
+
+void file_destroy(editor_file *edf) {
+
+    for(unsigned int i = 0; i < edf->line_count; i++) {
+        free(edf->lines[i]->data);
+        free(edf->lines[i]);
+    }
+    free(edf->path);
+    free(edf->lines);
+    free(edf);
+    return;
+}

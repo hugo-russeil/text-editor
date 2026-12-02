@@ -91,6 +91,8 @@ void delete_line(editor_file *edf, cursor *curs) {
     cat(edf->lines[curs->row - 1], edf->lines[curs->row]);
 
     int r = curs->row;
+    free(edf->lines[r]->data);
+    free(edf->lines[r]);
     memmove(
         edf->lines + r, 
         edf->lines + r + 1, 

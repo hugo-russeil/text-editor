@@ -34,4 +34,11 @@ editor_file *file_open(char *path);
 
 void file_save(editor_file *edf);
 
+/**
+ * @brief Destroys a file and frees the allocated memory.
+ *
+ * @param edf Pointer to the file of which to free the allocated memory.
+ */
+void file_destroy(editor_file *edf);
+
 #endif /* FILE_H */
