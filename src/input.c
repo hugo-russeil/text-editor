@@ -16,6 +16,15 @@ static void clamp_cursor(tab *t) {
         t->curs->col = (unsigned int)t->edf->lines[t->curs->row - 1 ]->len + 1;
 }
 
+static void recenter_on_curs(tab *t) {
+    while(t->curs->row >= (t->vp + rows) - 2) {
+        t->vp++;
+    }
+    while(t->curs->row <= t->vp) {
+        t->vp--;
+    }
+}
+
 static char read_input(void) {
     char ch;
     while (read(STDIN_FILENO, &ch, 1) != 1);
@@ -108,9 +117,7 @@ void handle_input(tab *t) {
                                     t->curs->row--;
                                     clamp_cursor(t);
                                 }
-                                while(t->curs->row <= t->vp) {
-                                    t->vp--;
-                                }
+                                recenter_on_curs(t);
                             break;
 
                             case 0x42:  /* Down arrow */
@@ -118,9 +125,7 @@ void handle_input(tab *t) {
                                     t->curs->row++;
                                     clamp_cursor(t);
                                 }
-                                while(t->curs->row >= (t->vp + rows) - 2) {
-                                    t->vp++;
-                                }
+                                recenter_on_curs(t);
                             break;
 
                             case 0x43:  /* Right arrow */
@@ -128,10 +133,12 @@ void handle_input(tab *t) {
                                     t->curs->col <= 
                                     t->edf->lines[t->curs->row - 1 ]->len
                                 ) t->curs->col++;
+                                recenter_on_curs(t);
                             break;
 
                             case 0x44:  /* Left arrow */
                                 if(t->curs->col > 1) t->curs->col--;
+                                recenter_on_curs(t);
                             break;
 
                             case 0x5A:  /* shift-TAB (doesn't work in tty) */
