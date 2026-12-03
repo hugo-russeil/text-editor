@@ -9,6 +9,11 @@
 
 #include "tab.h"
 
+/**
+ * @brief Reads a raw input from STDIN, and calls on the appropriate function.
+ * 
+ * @param t Pointer to the currently focused tab.
+ */
 void handle_input(tab *t);
 
 #endif /* INPUT_H */
