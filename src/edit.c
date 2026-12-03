@@ -14,10 +14,10 @@
 ***********************************************************/
 
 static void cat(line *dst, line *src) {
-    while(dst->cap < (dst->len + src->len)) {
+    while(dst->cap < (dst->len + src->len + 1)) {
         if(!dst->cap) dst->cap = 8;
         else dst->cap *= 2;
-        dst->data = realloc(dst->data, dst->cap * sizeof(char *));
+        dst->data = realloc(dst->data, dst->cap * sizeof(char));
     }
 
     memmove(
@@ -27,6 +27,7 @@ static void cat(line *dst, line *src) {
     );
 
     dst->len += src->len;
+    dst->data[dst->len] = '\0';
     return;
 }
 
