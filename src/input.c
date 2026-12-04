@@ -105,6 +105,28 @@ void handle_input(tab *t) {
                     if (ch == 0x5B) {   /* Check for an escape sequence. */
                         ch = read_input();
                         switch(ch) {
+                            case 0x31:  /* Home */
+                                if(read_input() == 0x7E)
+                                    t->curs->col = 1;
+                            break;
+
+                            case 0x33:  /* DEL */
+                                if(
+                                    read_input() == 0x7E &&
+                                    t->curs->col <=
+                                    t->edf->lines[t->curs->row - 1]->len
+                                )
+                                        t->curs->col++;
+                                        delete_char(t->edf, t->curs);
+                                        t->curs->col--;
+                            break;
+
+                            case 0x34:  /* End */
+                                if(read_input() == 0x7E)
+                                    t->curs->col =
+                                        t->edf->lines[t->curs->row - 1]->len + 1;
+                            break;
+
                             case 0x35:  /* pgup */
                                 if(read_input() == 0x7E)
                                     if(tabs[tab_current]->vp > 0)
