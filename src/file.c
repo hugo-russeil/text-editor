@@ -87,6 +87,15 @@ editor_file *file_open(char *path) {
         ed_file->lines[ed_file->line_count - 1]->cap = 1;
     }
 
+    if (ed_file->line_count == 0) { /* Ensure editor file is not empty. */
+        new_line(ed_file);
+        ed_file->lines[0] = malloc(sizeof(line));
+        ed_file->lines[0]->data = malloc(1);
+        ed_file->lines[0]->data[0] = '\0';
+        ed_file->lines[0]->len = 0;
+        ed_file->lines[0]->cap = 1;
+    }
+
     fclose(fp);
     free(inp_line);
     return ed_file;
