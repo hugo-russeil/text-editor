@@ -8,6 +8,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <errno.h>
 #include <ncurses.h>
 
 #include "display.h"
@@ -22,8 +23,9 @@ int main(int argc, char **argv) {
 
     if(argc > 1) {
         struct stat s;
-        stat(argv[1], &s);
-        if(S_ISREG(s.st_mode)) tabs[0]->edf = file_open(argv[1]);
+        int ret = stat(argv[1], &s);
+        if((!ret) && S_ISREG(s.st_mode)) tabs[0]->edf = file_open(argv[1]);
+        else if(ret && errno == ENOENT) tabs[0]->edf = file_open(argv[1]);
         refresh();
     } else {
         tabs[0]->edf = file_create();
