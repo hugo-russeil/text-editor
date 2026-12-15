@@ -1,6 +1,6 @@
 # text-editor
 
-Basic text editor written in C.
+TUI text editor using "standard" keyboard shortcuts, designed for use in the the Linux virtual console.
 
 ## Description
 
