@@ -8,6 +8,13 @@ CC = gcc
 # ---- Language standard ----
 CSTD = c11
 
+# ---- Installation layout ----
+prefix      ?= /usr/local
+exec_prefix ?= $(prefix)
+bindir      ?= $(exec_prefix)/bin
+
+DESTDIR ?=
+
 # ---- Directories ----
 SRC_DIR     = src
 INCLUDE_DIR = include
@@ -66,7 +73,7 @@ DEBUG_FLAGS = \
 CFLAGS = $(INCLUDES) -std=$(CSTD)
 
 # ---- Link flags ----
-LDFLAGS = -lncurses
+LDLIBS = -lncurses
 
 # ============================================================
 # Targets
@@ -81,7 +88,19 @@ debug: CFLAGS += $(DEBUG_FLAGS)
 debug: $(BUILD)
 
 $(BUILD): $(SRC)
-	$(CC) $(CFLAGS)  $^ $(LDFLAGS) -o $@
+	$(CC) $(CFLAGS)  $^ $(LDLIBS) -o $@
+
+# =============================================================
+# Install / Uninstall
+# =============================================================
+PROG = editor
+
+install: $(BUILD)
+	install -d $(DESTDIR)$(bindir)
+	install -m 0755 $(BUILD) $(DESTDIR)$(bindir)/$(PROG)
+
+uninstall:
+	rm -f $(DESTDIR)$(bindir)/$(PROG)
 
 # =============================================================
 # Cleanup
@@ -90,4 +109,4 @@ $(BUILD): $(SRC)
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all strict debug clean
+.PHONY: all strict debug install uninstall clean
