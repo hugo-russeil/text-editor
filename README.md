@@ -1,22 +1,22 @@
 # text-editor
 
-Basic text editor written in C.
+TUI text editor using "standard" keyboard shortcuts, designed for use in the the Linux virtual console.
 
 ## Description
 
-This is a TUI text editor using standard Xerox PARC keyboard shortcuts (the ones you would find in programs such as VS Code or LibreOffice). It is designed for use in the Linux virtual console (tty1-tty6); it runs in terminal emulators too, though this isn't the target environment.
+This is a TUI text editor with standard keyboard shortcuts (Ctrl+C, Ctrl+V, Ctrl+Z, etc.), as found in most desktop applications such as VS Code or LibreOffice. It is designed with minimal systems in mind, its intended target environment being the Linux virtual console (tty); it runs in terminal emulators too, though this is incidental.
 
-This is an early-stage side-project, hence it is still very rough around the edges, and provides virtually no QoL features. However, it is already capable of opening a file, modifying it, and writing it to disk. It is used to edit its own source code.
+This is an early-stage side-project, hence it is still very rough around the edges, and provides very few QoL features at the moment. However, it already provides core text editing functionality, enough that the editor is used to write its own source code.
 
 ## Getting Started
 
 ### Dependencies
 
-This program requires linking against ncurses. Many UNIX-like systems ship it by default, but you may have to install dev headers. To find the package name for your specific system, see [pkgs.org](https://pkgs.org).
+This program requires linking against ncurses. Many UNIX-like systems ship it by default, but you may have to install dev headers. To find the package name for your specific system, see [pkgs.org](https://pkgs.org). Alternativley, you can find the release tarballs from sources such as [GNU FTP](https://ftp.gnu.org/gnu/ncurses/), and build it from source.
 
 ### Compatibility
 
-This program was only tested on Devuan GNU/Linux 6 "excalibur". Other systems are untested, though it should (theoretically) work properly on most UNIX-like systems.
+This program was tested on Devuan GNU/Linux 6 "excalibur", as well as Linux From Scratch 12.4. Other systems are untested, though it should (theoretically) work properly on most UNIX-like systems.
 
 ### Installing
 
